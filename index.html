@@ -1,0 +1,283 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margaret’s Phone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e4ebe6;color:#16372d;font:1.125rem/1.5 system-ui,sans-serif}
+main{max-width:32rem;min-height:100dvh;margin:auto;padding:clamp(1.25rem,6vw,2rem);background:#f8fbf9}
+header{background:#173e32;color:white;border-radius:1.5rem;padding:1.6rem;margin-bottom:1.5rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,8vw,3rem);line-height:1.12}
+h2{font-size:1.65rem;margin-bottom:.65rem}
+header p{margin-top:.55rem}
+nav,.stack,form{display:grid;gap:.85rem}
+button,input,select,textarea{font:inherit;color:inherit;width:100%;min-width:0}
+button{cursor:pointer;min-height:3.5rem;border:2px solid #66877a;border-radius:.85rem;background:white;font-weight:700;padding:.65rem .9rem}
+button:hover{background:#e6f2e9}
+.tile{display:flex;align-items:center;gap:1rem;text-align:left;min-height:5.25rem;font-size:1.3rem}
+.icon{display:grid;place-items:center;flex:none;width:2.9rem;height:2.9rem;background:#deeee4;border-radius:.75rem}
+.primary{background:#173e32;color:white;border-color:#173e32}
+.primary:hover{background:#245543}
+.back{margin-bottom:1.15rem;text-align:left}
+label{display:grid;gap:.3rem;font-weight:650}
+input,select,textarea{min-height:3.25rem;padding:.55rem;border:2px solid #66877a;border-radius:.55rem;background:white}
+textarea{min-height:7rem;resize:vertical}
+.note{margin-top:1rem;color:#38584e;font-size:1rem}
+:focus-visible{outline:3px solid #8c3b00;outline-offset:4px}
+dialog{color:inherit;border:2px solid #66877a;border-radius:1.25rem;width:min(26rem,calc(100% - 2rem));padding:1.5rem}
+dialog::backdrop{background:#10281f9c}
+dialog form{margin-top:1rem}
+.status{font-weight:650;margin-top:.8rem}
+ul{padding-left:1.4rem;overflow-wrap:anywhere}
+li+li{margin-top:.5rem}
+img{max-width:100%;max-height:16rem;object-fit:contain;border-radius:.6rem}
+[hidden]{display:none!important}
+body{background:#e2e9fb}
+main{background:#f8f9ff}
+header{background:linear-gradient(135deg,#402a80,#214c89)}
+.tile,.back{background:var(--tint,#eeebff);border-color:var(--accent,#6952a4);color:var(--ink,#30225a)}
+.tile:hover,.back:hover{background:var(--wash,#e2dafa)}
+.tile .icon{background:var(--wash,#e2dafa)}
+[data-screen="calls"],#calls{--tint:#e2f6e9;--wash:#c1eace;--accent:#25804d;--ink:#10462a}
+[data-screen="calendar"],#calendar{--tint:#fff1cd;--wash:#ffe19b;--accent:#92600d;--ink:#593600}
+[data-screen="messages"],#messages{--tint:#e5efff;--wash:#c9dfff;--accent:#376bb1;--ink:#183b6b}
+[data-screen="photos"],#photos{--tint:#fbe6f2;--wash:#f7cee5;--accent:#a04978;--ink:#652044}
+section h2{color:var(--ink)}
+section .primary{background:var(--ink);border-color:var(--ink)}
+section .primary:hover{background:var(--accent)}
+#calls button{background:var(--tint);border-color:var(--accent);color:var(--ink)}
+#calls button:hover{background:var(--wash)}
+body{background:#e6e5ed;color:#1d1b20;font-family:Roboto,system-ui,sans-serif}
+main{background:#fffbff;padding-top:0}
+.app-bar{display:flex;align-items:center;min-height:4rem;font-size:1.25rem;font-weight:600}
+header{background:#e9ddff;color:#27134a;border-radius:1.75rem;padding:1.5rem;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,8vw,2.6rem);font-weight:600}
+.tile{border:0;border-radius:1.4rem;padding:.85rem 1rem;font-weight:600}
+.tile .icon{border-radius:50%;width:3.2rem;height:3.2rem}
+.icon svg{width:1.55rem;height:1.55rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.back,form button,#calls button{border-radius:2rem}
+.note{color:#49454f}
+dialog{border:0;border-radius:1.75rem;background:#f3ecfa;box-shadow:0 12px 30px #1d1b2033}
+.app-bar{justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding-block:.45rem}
+.theme-button{width:auto;min-height:3rem;padding:.35rem .85rem;border-radius:2rem;font-size:1rem}
+html[data-theme="dark"]{color-scheme:dark}
+[data-theme="dark"] body{background:#111016;color:#f3edf7}
+[data-theme="dark"] main{background:#211e27}
+[data-theme="dark"] header{background:#3c2c59;color:#f1e5ff}
+[data-theme="dark"] .note{color:#d5cbdc}
+[data-theme="dark"] .back,[data-theme="dark"] .theme-button{background:#372c4b;color:#f1e5ff;border-color:#a997c3}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea,[data-theme="dark"] form button:not(.primary){background:#2c2735;border-color:#a997c3;color:#f3edf7}
+[data-theme="dark"] dialog{background:#32283e}
+[data-theme="dark"] :focus-visible{outline-color:#ffd082}
+[data-theme="dark"] [data-screen="calls"],[data-theme="dark"] #calls{--tint:#203e30;--wash:#305a44;--accent:#90d5ae;--ink:#d1f5df}
+[data-theme="dark"] [data-screen="calendar"],[data-theme="dark"] #calendar{--tint:#493710;--wash:#60491b;--accent:#edcb80;--ink:#ffe8ac}
+[data-theme="dark"] [data-screen="messages"],[data-theme="dark"] #messages{--tint:#243957;--wash:#344f76;--accent:#a8caff;--ink:#e0ebff}
+[data-theme="dark"] [data-screen="photos"],[data-theme="dark"] #photos{--tint:#4b293d;--wash:#653a53;--accent:#efabc9;--ink:#ffe0ee}
+[data-theme="dark"] .primary{background:#e9ddff;border-color:#e9ddff;color:#27134a}
+[data-theme="dark"] .primary:hover{background:#d5bdfb}
+</style>
+</head>
+<body>
+<main><div class="app-bar">Margaret&#8217;s Phone<button type="button" id="theme-button" class="theme-button">Dark mode</button></div>
+<header><h1>Hello, Margaret!</h1><p>What would you like to do?</p></header>
+<nav aria-label="Main menu" id="home">
+<button class="tile" data-screen="calls"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2z"/></svg></span>Call family</button>
+<button class="tile" data-screen="calendar"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg></span>Calendar</button>
+<button class="tile" data-screen="messages"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3V7a3 3 0 0 1 2-3zm3 5h7m-7 4h5"/></svg></span>Messages</button>
+<button class="tile" data-screen="photos"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1"/><path d="m3 17 5-5 4 4 3-3 6 5"/></svg></span>Share a photo</button>
+<p class="note">Practice mode. Calls, messages, and photos stay in this demo.</p>
+</nav>
+<button class="back" id="back" hidden>Back to home</button>
+<section id="calls" hidden>
+<h2 tabindex="-1">Call family</h2>
+<div class="stack">
+<button data-contact="Susan">Call Susan</button>
+<button data-contact="David">Call David</button>
+<button data-contact="Emma">Call Emma</button>
+</div>
+<p class="status" role="status"></p>
+</section>
+<section id="calendar" hidden>
+<h2 tabindex="-1">Calendar</h2>
+<p id="today"></p>
+<ul id="events"></ul>
+<p id="empty-events">Your calendar is empty.</p>
+<form id="event-form" style="margin-top:1rem">
+<label>What is planned?<input name="title" required maxlength="100" placeholder="Family lunch"></label>
+<label>Date<input name="date" type="date" required></label>
+<button class="primary">Add to calendar</button>
+</form>
+<p class="status" role="status"></p>
+</section>
+<section id="messages" hidden>
+<h2 tabindex="-1">Messages</h2>
+<form id="message-form">
+<label>Send to<select name="recipient" required></select></label>
+<label>Your message<textarea name="message" required maxlength="1000"></textarea></label>
+<button class="primary">Practice sending message</button>
+</form>
+<p class="status" role="status"></p>
+</section>
+<section id="photos" hidden>
+<h2 tabindex="-1">Share a photo</h2>
+<form id="photo-form">
+<label>Share with<select name="recipient" required></select></label>
+<label>Choose a photo<input name="photo" type="file" accept="image/*" required></label>
+<img id="preview" alt="Selected photo preview" hidden>
+<button class="primary">Practice sharing photo</button>
+</form>
+<p class="status" role="status"></p>
+</section>
+</main>
+<dialog aria-labelledby="confirm-title">
+<h2 id="confirm-title"></h2><p>This is a practice call.</p>
+<form method="dialog">
+<button class="primary" value="call">Practice call</button>
+<button value="cancel" autofocus>Go back</button>
+</form>
+</dialog>
+<script>
+const themeButton = document.querySelector('#theme-button');
+const themeKey = 'margaret-theme';
+let theme = 'light';
+try {
+  if (localStorage.getItem(themeKey) === 'dark') theme = 'dark';
+} catch {}
+function applyTheme() {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+}
+applyTheme();
+themeButton.addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  try {
+    localStorage.setItem(themeKey, theme);
+  } catch {}
+});
+
+const home = document.querySelector('#home');
+const back = document.querySelector('#back');
+let currentScreen;
+let menuButton;
+for (const button of home.querySelectorAll('button')) {
+  button.addEventListener('click', () => {
+    menuButton = button;
+    currentScreen = document.getElementById(button.dataset.screen);
+    home.hidden = true;
+    back.hidden = false;
+    currentScreen.hidden = false;
+    currentScreen.querySelector('h2').focus();
+  });
+}
+back.addEventListener('click', () => {
+  currentScreen.hidden = true;
+  back.hidden = true;
+  home.hidden = false;
+  menuButton.focus();
+});
+
+const dialog = document.querySelector('dialog');
+let contact;
+for (const button of document.querySelectorAll('[data-contact]')) {
+  button.addEventListener('click', () => {
+    contact = button.dataset.contact;
+    document.querySelector('#confirm-title').textContent = 'Call ' + contact + '?';
+    dialog.returnValue = '';
+    dialog.showModal();
+  });
+}
+dialog.addEventListener('close', () => {
+  if (dialog.returnValue === 'call') {
+    document.querySelector('#calls .status').textContent = 'Practice call to ' + contact + ' complete.';
+  }
+});
+
+for (const select of document.querySelectorAll('select')) {
+  select.add(new Option('Choose a family member', ''));
+  for (const button of document.querySelectorAll('[data-contact]')) {
+    select.add(new Option(button.dataset.contact));
+  }
+}
+const messageForm = document.querySelector('#message-form');
+messageForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(messageForm);
+  if (!data.get('message').trim()) {
+    document.querySelector('#messages .status').textContent = 'Please write a message first.';
+    messageForm.elements.message.focus();
+    return;
+  }
+  document.querySelector('#messages .status').textContent = 'Practice message to ' + data.get('recipient') + ' complete.';
+  messageForm.reset();
+});
+
+const photoForm = document.querySelector('#photo-form');
+const preview = document.querySelector('#preview');
+let photoUrl;
+function updatePreview() {
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  const file = photoForm.elements.photo.files[0];
+  photoUrl = file ? URL.createObjectURL(file) : null;
+  preview.hidden = !photoUrl;
+  if (photoUrl) preview.src = photoUrl;
+  else preview.removeAttribute('src');
+}
+photoForm.elements.photo.addEventListener('change', updatePreview);
+photoForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(photoForm);
+  document.querySelector('#photos .status').textContent = 'Practice photo share with ' + data.get('recipient') + ' complete.';
+  photoForm.reset();
+  updatePreview();
+});
+
+const eventForm = document.querySelector('#event-form');
+const eventList = document.querySelector('#events');
+const calendarStatus = document.querySelector('#calendar .status');
+const dateFormat = new Intl.DateTimeFormat(undefined, {dateStyle:'full'});
+document.querySelector('#today').textContent = dateFormat.format(new Date());
+const storageKey = 'margaret-calendar';
+let events = [];
+try {
+  events = JSON.parse(localStorage.getItem(storageKey)) || [];
+} catch {}
+function renderEvents() {
+  eventList.replaceChildren();
+  document.querySelector('#empty-events').hidden = events.length > 0;
+  for (const event of events) {
+    const item = document.createElement('li');
+    item.textContent = event.title + ' · ' + dateFormat.format(new Date(event.date + 'T12:00:00'));
+    eventList.append(item);
+  }
+}
+renderEvents();
+eventForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(eventForm);
+  const title = data.get('title').trim();
+  if (!title) {
+    calendarStatus.textContent = 'Please enter what is planned.';
+    eventForm.elements.title.focus();
+    return;
+  }
+  events.push({title, date:data.get('date')});
+  events.sort((a,b) => a.date.localeCompare(b.date));
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(events));
+    calendarStatus.textContent = 'Added to your calendar.';
+  } catch {
+    calendarStatus.textContent = 'Added for this visit. This browser could not save the event.';
+  }
+  renderEvents();
+  eventForm.reset();
+});
+</script>
+</body>
+</html>
+
+
+
